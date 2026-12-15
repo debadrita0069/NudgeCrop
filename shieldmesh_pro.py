@@ -11,7 +11,6 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# --- SILICON VALLEY FINTECH DARK UI THEME ---
 st.markdown("""
 <style>
     .stApp { background-color: #0B0F19; color: #E2E8F0; }
@@ -58,7 +57,6 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# --- HERO HEADER ---
 st.markdown("""
 <div class="hero-box">
     <div class="hero-badge">🌱 AGRITECH & COLD-CHAIN RESILIENCE • ZERO-CUSTODY BANK/UPI ESCROW</div>
@@ -67,7 +65,6 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# --- LIVE & HISTORICAL OPEN-METEO API ---
 @st.cache_data(ttl=600)
 def fetch_live_telemetry(lat, lon):
     try:
@@ -98,7 +95,6 @@ def fetch_historical_backtest(lat, lon):
             "Rain_mm": np.random.exponential(4, len(dates))
         })
 
-# --- SIDEBAR CONTROLS ---
 st.sidebar.header("🌍 1. Agricultural Corridor")
 regions = {
     "Balurghat / North Bengal Agri-Belt (India)": (25.2325, 88.7810),
@@ -153,7 +149,6 @@ st.sidebar.header("⏱️ 3. Behavioral Action Clock")
 delay_mins = st.sidebar.slider("Manager Response Delay (Minutes):", 0, 60, 8)
 blackout_freeze = st.sidebar.checkbox("📵 Network Blackout Freeze (Offline Protection)", value=False)
 
-# --- MATH ENGINE ---
 total_vault = base_escrow * c_mult
 safety_floor = total_vault * 0.50
 action_bonus_init = total_vault * 0.50
@@ -167,7 +162,6 @@ action_bonus_now = action_bonus_init * np.exp(-decay_rate * billable_delay)
 retained_in_reserve = action_bonus_init - action_bonus_now
 final_payout = safety_floor + action_bonus_now
 
-# --- TOP KPIS ---
 k1, k2, k3, k4 = st.columns(4)
 k1.metric("🏷️ Context Risk Mark", f"{c_mult:.2f}x", f"Adjusted WBGT: {eff_wbgt}°C")
 k2.metric("🏦 Direct Bank/UPI Payout", f"${final_payout:,.2f}", f"-${retained_in_reserve:,.2f} held in reserve" if retained_in_reserve > 0 else "100% Unlocked (In Grace Window)", delta_color="inverse")
@@ -176,7 +170,6 @@ k4.metric("🧾 Verification Cost", "$0.002", f"Saves ${lae_cost:,.0f} adjuster 
 
 st.write("")
 
-# --- 3-STEP ARCHITECTURE CARDS ---
 f1, f2, f3 = st.columns(3)
 f1.markdown('<div class="step-card"><b>1. Upstream Agri-Buyer / Rural Bank</b><br>0.5% invoice micro-slice accumulates in locked partner-bank escrow</div>', unsafe_allow_html=True)
 f2.markdown('<div class="step-card"><b>2. Satellite Oracle & 10-Min Nudge</b><br>10-min grace window + gradual loss-aversion countdown</div>', unsafe_allow_html=True)
@@ -184,7 +177,6 @@ f3.markdown('<div class="step-card"><b>3. Direct Bank / UPI Rails</b><br>Near-in
 
 st.write("")
 
-# --- TABS ---
 tab1, tab2, tab3 = st.tabs(["⚡ Live Action Clock", "📊 5-Year Climate Backtest (2021–2025)", "💼 Cold-Chain Unit Economics"])
 
 with tab1:
@@ -216,8 +208,8 @@ with tab1:
         })
         fig = px.area(df_curve, x="Minutes Delayed", y=["Guaranteed Safety Floor (50%)", "Fast-Action Bonus (10m Grace + Decay)"], color_discrete_sequence=["#10B981", "#F59E0B"])
         fig.add_vline(x=grace_mins, line_dash="dot", line_color="#10B981", annotation_text="10m Grace")
-fig.add_vline(x=eff_delay, line_dash="dash", line_color="#EF4444", annotation_text="Current State")
-fig.update_layout(height=300, margin=dict(l=10, r=10, t=20, b=10), legend_title_text="", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+        fig.add_vline(x=eff_delay, line_dash="dash", line_color="#EF4444", annotation_text="Current State")
+        fig.update_layout(height=300, margin=dict(l=10, r=10, t=20, b=10), legend_title_text="", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
 st.plotly_chart(fig, use_container_width=True)
 with tab2:
 st.subheader(f"📈 Verified 5-Year Climate Shocks: {selected_region} (2021–2025)")
