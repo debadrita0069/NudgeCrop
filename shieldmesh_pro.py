@@ -4,7 +4,7 @@ import pandas as pd
 import plotly.express as px
 import requests
 
-st.set_page_config(
+st.set_page_config( 
     page_title="NudgeCrop | Behavioral Climate Circuit Breaker for Agriculture",
     page_icon="🌱",
     layout="wide",
